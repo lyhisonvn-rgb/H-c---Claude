@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Học Claude</title>
+<meta name="claude:search" content="Ứng dụng học ngắn cho nhân viên văn phòng và nhà máy về cách dùng Claude: 11 bài 5–10 phút, có câu hỏi mẫu để sao chép, bài trắc nghiệm, ôn tập và bài kiểm tra cuối khóa. Giao diện kiểu app điện thoại nền xanh đậm, thanh điều hướng dưới với nhãn Việt – Anh – Hàn. Giống một khóa học vi mô hay sổ tay đào tạo nội bộ.">
+<meta name="theme-color" content="#0b1433">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;800&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b1433;--card:#14204d;--line:#24336b;--ink:#eef2ff;--mut:#aab4dd;--teal:#4fc1c6;--sun:#f7e463;--red:#e8452c;--blue:#3b4fd8}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;line-height:1.08;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.wrap{max-width:760px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left)) 120px max(16px,env(safe-area-inset-right))}
+.btn{min-height:46px;padding:10px 20px;border-radius:12px;border:0;background:var(--teal);color:#06202a;font-weight:700}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{padding:max(18px,env(safe-area-inset-top)) 0 8px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font:800 22px "Red Hat Display",sans-serif}
+.brand small{display:block;font:500 13px "Red Hat Text",sans-serif;color:var(--mut)}
+.pct{font:800 15px "Red Hat Display",sans-serif;color:var(--sun);white-space:nowrap}
+.bar{height:8px;background:var(--line);border-radius:8px;margin-top:12px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--sun);border-radius:8px;transition:width .4s}
+</style>
+<div class="wrap">
+<header>
+<div class="top"><div class="brand">Học Claude<small>Khóa ngắn cho toàn bộ nhân viên · 11 bài</small></div><div class="pct" id="pct">0/11 bài</div></div>
+<div class="bar"><i id="barI"></i></div>
+</header>
+
+<style>
+.hero{margin-top:18px;background:linear-gradient(150deg,#3b4fd8,#1b2a78);border-radius:24px;padding:26px 22px 22px;position:relative;overflow:hidden}
+.hero .n{font:800 clamp(88px,22vw,150px)/.85 "Red Hat Display",sans-serif;color:var(--sun);position:absolute;right:14px;top:14px;opacity:.95}
+.hero .k{font-size:14px;color:#cfd6ff}
+.hero h1{font-size:clamp(30px,6vw,44px);margin:10px 0 12px;max-width:72%}
+.hero p{margin:0 0 18px;max-width:34em;color:#e7ebff}
+.hero .meta{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.chip{font-size:13px;padding:4px 10px;border-radius:99px;background:rgba(255,255,255,.14)}
+.path{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:6px;margin:22px 0 6px}
+.path b{height:12px;border-radius:6px;background:var(--line)}
+.path b.d{background:var(--sun)}.path b.c{background:var(--teal)}
+.sec{margin-top:28px}
+.sec h2{font-size:22px;margin-bottom:10px}
+.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
+.tip{background:var(--card);border-radius:16px;padding:16px}
+.tip h3{font-size:17px;margin-bottom:6px;color:var(--teal)}
+.tip p{margin:0;color:var(--mut);font-size:15px}
+</style>
+<main id="view" aria-live="polite"></main>
+</div>
+
+<style>
+.row{display:flex;gap:14px;align-items:center;width:100%;text-align:left;background:var(--card);border:0;border-radius:16px;padding:14px 16px;margin-bottom:10px;min-height:64px}
+.row .no{font:800 26px "Red Hat Display",sans-serif;color:var(--sun);width:38px;flex:none;text-align:center}
+.row .tt{flex:1}
+.row .tt b{display:block;font-weight:700}
+.row .tt span{font-size:13px;color:var(--mut)}
+.st{font-size:13px;padding:4px 10px;border-radius:99px;background:var(--line);white-space:nowrap}
+.st.ok{background:var(--teal);color:#06202a;font-weight:700}
+.lh{margin-top:18px}
+.back{background:none;border:0;color:var(--teal);padding:8px 0;min-height:44px;font-weight:700}
+.lh .k{color:var(--sun);font:800 15px "Red Hat Display",sans-serif}
+.lh h1{font-size:clamp(28px,6vw,40px);margin:6px 0 8px}
+.lh .alt{color:var(--mut);font-size:14px}
+.goal{background:var(--card);border-left:4px solid var(--sun);border-radius:12px;padding:14px 16px;margin:16px 0}
+.audio{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 4px}
+.audio button{min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:transparent}
+ol.steps{padding:0;margin:0;list-style:none;counter-reset:s}
+ol.steps li{counter-increment:s;position:relative;padding:12px 0 12px 48px;border-bottom:1px solid var(--line)}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:10px;width:34px;height:34px;border-radius:50%;background:var(--teal);color:#06202a;font:800 16px/34px "Red Hat Display",sans-serif;text-align:center}
+ol.steps li b{color:var(--sun)}
+.cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px}
+.cmp div{border-radius:14px;padding:14px;background:var(--card)}
+.cmp .bad{border:1px solid var(--red)}.cmp .good{border:1px solid var(--teal)}
+.cmp span{font-size:13px;font-weight:700}
+.cmp .bad span{color:var(--red)}.cmp .good span{color:var(--teal)}
+.pr{background:#050b22;border:1px solid var(--line);border-radius:14px;padding:14px 16px;white-space:pre-wrap;font-size:15px}
+.cp{margin-top:8px}
+.note{font-size:14px;color:var(--mut)}
+.hint{background:rgba(247,228,99,.1);border-radius:14px;padding:14px 16px;color:#fff6b8}
+.q{background:var(--card);border-radius:16px;padding:16px;margin-bottom:12px}
+.qt{margin:0 0 10px;font-weight:700}
+.op{display:block;width:100%;text-align:left;min-height:46px;padding:10px 14px;margin-bottom:8px;border-radius:12px;border:1px solid var(--line);background:transparent}
+.op.ok{background:var(--teal);color:#06202a;border-color:var(--teal);font-weight:700}
+.op.no{background:var(--red);border-color:var(--red);color:#fff}
+.op:disabled{cursor:default}
+.why{margin:4px 0 0;font-size:15px;color:var(--mut)}
+.res{font:800 20px "Red Hat Display",sans-serif;color:var(--sun)}
+.big{font:800 clamp(56px,14vw,96px)/1 "Red Hat Display",sans-serif;color:var(--sun)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+.stats div{background:var(--card);border-radius:16px;padding:14px}
+.stats b{display:block;font:800 30px "Red Hat Display",sans-serif;color:var(--teal)}
+.stats span{font-size:13px;color:var(--mut)}
+label{display:block;font-size:14px;color:var(--mut);margin:12px 0 4px}
+input,select{width:100%;min-height:46px;font:16px "Red Hat Text",sans-serif;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:#050b22;color:var(--ink)}
+.cert{margin-top:16px;border-radius:20px;padding:24px;background:linear-gradient(150deg,var(--sun),#ffd23a);color:#1a1600;text-align:center}
+.cert h2{font-size:28px;margin:6px 0}
+.cert p{margin:4px 0}
+.confirm{background:var(--card);border:1px solid var(--red);border-radius:14px;padding:14px;margin-top:10px}
+nav{position:fixed;left:0;right:0;bottom:0;background:#070e27;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding-bottom:env(safe-area-inset-bottom);z-index:5}
+nav a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 4px;text-decoration:none;color:var(--mut);font-size:13px;line-height:1.2;text-align:center}
+nav a svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2}
+nav a small{font-size:11px;opacity:.8}
+nav a.on{color:var(--sun)}
+</style>
+<nav aria-label="Điều hướng">
+<a href="#today" data-v="today"><svg viewBox="0 0 24 24"><path d="M4 5h7a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4zM20 5h-7a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h7z"/></svg>Hôm nay<small>Today · 오늘</small></a>
+<a href="#list" data-v="list"><svg viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>Bài học<small>Lessons · 목록</small></a>
+<a href="#review" data-v="review"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.3L4 15M4 20v-5h5"/></svg>Ôn tập<small>Review · 복습</small></a>
+<a href="#me" data-v="me"><svg viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>Tiến độ<small>Progress · 기록</small></a>
+</nav>
+
+<script>
+{
+const L=[
+{t:"Làm quen với Claude",en:"Getting started",kr:"Claude 시작하기",m:5,
+g:"Biết Claude là gì, mở ở đâu, làm được việc gì và không nên giao việc gì.",
+s:["Mở <b>claude.ai</b> trên máy tính, hoặc tải ứng dụng <b>Claude</b> trên điện thoại.","Đăng nhập bằng tài khoản công ty cấp.","Nhấn <b>New chat</b> để mở cuộc trò chuyện mới, gõ câu hỏi vào ô dưới cùng rồi nhấn Enter.","Mỗi việc mới, khác hẳn việc cũ → mở chat mới để Claude không lẫn thông tin.","Claude làm tốt: viết, dịch, tóm tắt, đọc file Excel/PDF/ảnh, lập bảng, giải thích. Claude <b>không</b> tự biết dữ liệu công ty và <b>không</b> thay người ra quyết định."],
+p:"Chào Claude. Tôi là nhân viên phòng Nhân sự của một công ty sản xuất giày xuất khẩu sang Hàn Quốc. Hãy giới thiệu ngắn gọn 5 việc bạn có thể giúp tôi hằng ngày, mỗi việc kèm 1 ví dụ.",
+tip:"Hãy coi Claude như một trợ lý mới vào làm: rất giỏi chữ nghĩa nhưng chưa biết gì về công ty. Mình kể càng rõ, Claude làm càng đúng.",
+pr:"Mở Claude, gõ câu mẫu ở trên nhưng thay bằng phòng ban của bạn.",
+q:[["Khi chuyển sang một việc khác hẳn việc đang làm, nên làm gì?",["Hỏi tiếp trong chat cũ","Mở cuộc trò chuyện mới","Tắt máy rồi mở lại"],1,"Chat mới giúp Claude không bị lẫn thông tin của việc trước."],
+["Claude có tự biết số liệu tồn kho của công ty không?",["Có, Claude biết hết","Không, mình phải đưa số liệu hoặc file cho Claude","Chỉ biết vào cuối tháng"],1,"Claude chỉ biết những gì mình gõ hoặc đính kèm trong cuộc trò chuyện."],
+["Việc nào KHÔNG nên giao cho Claude?",["Viết nháp email","Tóm tắt tài liệu dài","Tự quyết định duyệt hợp đồng"],2,"Claude hỗ trợ soạn và phân tích; quyết định và trách nhiệm vẫn là của con người."]]},
+
+{t:"Hỏi đúng cách: công thức 4 phần",en:"How to ask",kr:"질문하는 방법",m:7,
+g:"Viết câu hỏi rõ ràng để Claude trả lời đúng ý ngay lần đầu.",
+s:["<b>Vai</b>: cho Claude biết đóng vai ai (trợ lý kế toán, chuyên viên xuất nhập khẩu…).","<b>Việc</b>: nói rõ cần làm gì: viết, dịch, tóm tắt, tính, kiểm tra.","<b>Bối cảnh</b>: ai đọc, vì sao, số liệu, mã hàng, hạn chót.","<b>Định dạng</b>: dài bao nhiêu, ngôn ngữ nào, dạng bảng hay gạch đầu dòng."],
+bad:"Viết email cho nhà cung cấp.",
+p:"Bạn là chuyên viên xuất nhập khẩu. Hãy viết email gửi nhà cung cấp da ở Ấn Độ, đề nghị giao sớm lô hàng PO 2612-05 từ ngày 20/12 sang ngày 15/12, vì khách hàng Hàn Quốc kéo lịch xuất hàng sớm. Giọng lịch sự, ngắn gọn, bằng tiếng Anh, có dòng tiêu đề.",
+tip:"Nhớ 4 chữ: VAI – VIỆC – BỐI CẢNH – ĐỊNH DẠNG. Thiếu bối cảnh là lý do số 1 khiến câu trả lời chung chung.",
+pr:"Lấy một việc bạn làm hôm nay, viết câu hỏi đủ 4 phần và gửi cho Claude.",
+q:[["Công thức hỏi 4 phần gồm những gì?",["Vai – Việc – Bối cảnh – Định dạng","Chào – Hỏi – Cảm ơn – Tạm biệt","Tên – Tuổi – Địa chỉ – Điện thoại"],0,"Bốn phần này giúp Claude hiểu đủ để trả lời đúng ý."],
+["Câu hỏi nào cho kết quả tốt hơn?",["Viết thông báo nghỉ Tết","Viết thông báo nghỉ Tết cho 500 công nhân, nêu ngày nghỉ và ngày đi làm lại, dán bảng tin, dưới 150 chữ"],1,"Càng rõ bối cảnh và định dạng, Claude càng ít phải đoán."],
+["Kết quả chưa đúng ý, nên làm gì?",["Bỏ cuộc","Nói rõ chỗ cần sửa và bổ sung thông tin còn thiếu","Gõ lại y nguyên câu cũ"],1,"Chỉ ra cụ thể chỗ sai giúp Claude sửa đúng ngay."]]},
+
+{t:"Viết email và tin nhắn",en:"Emails & messages",kr:"이메일·메시지 작성",m:7,
+g:"Soạn email, tin nhắn Zalo bằng tiếng Việt, tiếng Anh, tiếng Hàn nhanh và chuyên nghiệp.",
+s:["Nêu người nhận và mối quan hệ: khách hàng, nhà cung cấp, cấp trên, đồng nghiệp.","Nêu mục đích: xin, báo, nhắc, xin lỗi hay từ chối.","Liệt kê ý chính kèm số liệu, mã PO, ngày tháng.","Chọn giọng văn và ngôn ngữ; có thể xin 2 phiên bản để chọn.","Đọc lại, sửa tên người và số liệu rồi <b>tự gửi</b> — Claude không gửi thư thay bạn."],
+p:"Viết tin nhắn Zalo bằng tiếng Việt và tiếng Hàn gửi chuyên gia Hàn Quốc: chuyền may số 3 hôm nay hoàn thành 1.200 đôi, chậm 200 đôi so với kế hoạch do thiếu chỉ; dự kiến bù vào thứ Bảy. Giọng lịch sự, ngắn gọn.",
+tip:"Email quan trọng: thêm câu “Viết 2 phiên bản: một bản mềm mỏng, một bản ngắn gọn dứt khoát”.",
+pr:"Nhờ Claude viết email nhắc nhà cung cấp gửi chứng từ còn thiếu (Invoice, Packing list, C/O) cho lô hàng tuần này.",
+q:[["Trước khi gửi email do Claude soạn, việc bắt buộc là gì?",["Gửi ngay cho nhanh","Đọc lại, kiểm tra tên, số liệu, ngày tháng","Nhờ Claude gửi giùm"],1,"Người gửi chịu trách nhiệm nội dung, nên luôn đọc lại."],
+["Muốn có nhiều lựa chọn giọng văn, nên hỏi thế nào?",["“Viết 2 phiên bản: lịch sự mềm mỏng và ngắn gọn dứt khoát”","“Viết lại”","“Viết hay hơn”"],0,"Yêu cầu cụ thể giúp bạn so sánh và chọn bản phù hợp."],
+["Soạn email nhắc giao hàng cần đưa thông tin gì?",["Mã PO, số lượng, ngày giao cũ và ngày cần giao","Sở thích của nhà cung cấp","Không cần gì"],0,"Số liệu cụ thể làm email rõ ràng, tránh hiểu nhầm."]]},
+
+{t:"Dịch và làm việc với chuyên gia Hàn Quốc",en:"Translation",kr:"번역과 소통",m:7,
+g:"Dịch chính xác, đúng văn phong, và tự kiểm tra bản dịch dù không biết tiếng Hàn.",
+s:["Nói rõ ngữ cảnh: công ty sản xuất giày da, người đọc là ai.","Yêu cầu giữ nguyên mã hàng, số liệu, tên riêng.","Chọn văn phong: trang trọng (gửi Ban Giám đốc) hay thân mật (nhắn đồng nghiệp).","Yêu cầu <b>dịch ngược</b> lại tiếng Việt để tự kiểm tra ý.","Với từ chuyên ngành (upper, đế, gò, keo…), lập bảng thuật ngữ 3 ngôn ngữ dùng chung."],
+p:"Bạn là phiên dịch trong công ty sản xuất giày. Dịch đoạn sau sang tiếng Hàn, văn phong lịch sự dùng trong công ty, giữ nguyên mã hàng và số liệu. Sau đó dịch ngược lại sang tiếng Việt để tôi kiểm tra:\n“Mã hàng CR-2201 bị lỗi keo ở mũi giày 35 đôi, QC đã tách riêng, chuyền Gò sẽ sửa xong trước 15h chiều nay.”",
+tip:"Dịch ngược là cách nhanh nhất để người không biết tiếng Hàn vẫn kiểm tra được bản dịch.",
+pr:"Nhờ Claude lập bảng 20 thuật ngữ công đoạn Cắt – May – Gò – Hoàn thiện bằng tiếng Việt, tiếng Hàn, tiếng Anh.",
+q:[["Không biết tiếng Hàn, làm sao kiểm tra bản dịch?",["Tin hoàn toàn","Yêu cầu dịch ngược lại tiếng Việt và so ý","Không cần kiểm tra"],1,"So bản dịch ngược với câu gốc sẽ thấy ngay chỗ lệch ý."],
+["Khi dịch nên yêu cầu giữ nguyên gì?",["Mã hàng, số liệu, tên riêng","Dấu chấm câu","Màu chữ"],0,"Những thông tin này sai là gây lỗi sản xuất hoặc giao hàng."],
+["Dịch tin nhắn gửi Tổng Giám đốc nên chọn văn phong nào?",["Thân mật, dùng tiếng lóng","Trang trọng, lịch sự","Viết tắt tối đa"],1,"Người Hàn rất coi trọng kính ngữ với cấp trên."]]},
+
+{t:"Làm việc với file Excel, PDF, ảnh",en:"Working with files",kr:"파일 활용",m:7,
+g:"Đính kèm file để Claude đọc, lọc, tóm tắt và kiểm tra giúp.",
+s:["Nhấn dấu <b>+</b> (hoặc biểu tượng kẹp giấy) cạnh ô chat để đính kèm Excel, Word, PDF hoặc ảnh chụp.","Nói rõ cần làm gì với file: tóm tắt, lọc, so sánh, tìm lỗi.","Hỏi cụ thể: sheet nào, cột nào, điều kiện gì.","Yêu cầu kết quả dạng bảng, hoặc xin file Excel/Word để tải về.","Đối chiếu vài con số với file gốc trước khi dùng."],
+p:"Tôi đính kèm file tồn kho vật tư tháng 12. Hãy liệt kê các vật tư có tồn cuối dưới mức tồn tối thiểu, trình bày bảng: Mã vật tư – Tên – Tồn cuối – Mức tối thiểu – Số cần đặt thêm. Sắp xếp theo số cần đặt giảm dần.",
+tip:"Ảnh chụp chứng từ, bảng trắng, tem nhãn cũng đính kèm được — Claude đọc được chữ trong ảnh.",
+pr:"Đính kèm một file quy trình nội bộ và nhờ Claude tóm tắt thành 5 gạch đầu dòng cho công nhân mới.",
+q:[["Đính kèm file ở đâu?",["Dấu + hoặc kẹp giấy cạnh ô chat","Gửi email cho Claude","Không đính kèm được"],0,"File đính kèm nằm ngay trong cuộc trò chuyện."],
+["Sau khi Claude phân tích file, nên làm gì?",["Dùng luôn","Đối chiếu vài số liệu với file gốc","Xóa file gốc"],1,"Kiểm tra mẫu vài số giúp phát hiện chỗ Claude đọc nhầm."],
+["Claude có đọc được ảnh chụp chứng từ không?",["Có, đọc được chữ trong ảnh","Không bao giờ","Chỉ đọc ảnh màu"],0,"Ảnh càng rõ nét, kết quả càng chính xác."]]},
+
+{t:"Excel: công thức và số liệu",en:"Excel & numbers",kr:"엑셀과 데이터",m:8,
+g:"Nhờ Claude viết công thức, sửa lỗi và nhận xét số liệu — không cần giỏi Excel.",
+s:["Mô tả bảng: cột nào chứa gì, dòng tiêu đề ở đâu.","Nói kết quả muốn có ở cột nào, điều kiện gì.","Xin công thức <b>kèm giải thích từng bước</b> để lần sau tự làm.","Công thức báo lỗi: dán công thức hoặc chụp màn hình gửi Claude.","Nhờ Claude nhận xét số liệu: tăng giảm, bất thường, nguyên nhân có thể."],
+p:"Trong Excel, cột A là mã vật tư, cột B là tồn đầu, cột C là nhập, cột D là xuất. Tôi cần cột E là tồn cuối và cột F ghi “CẦN ĐẶT” nếu tồn cuối dưới 100. Viết công thức cho dòng 2 và giải thích từng bước.",
+tip:"Gặp lỗi #N/A, #VALUE!… chụp màn hình và hỏi: “Lỗi này do đâu, sửa thế nào?”",
+pr:"Nhờ Claude viết công thức tính tỷ lệ đạt kế hoạch (%) theo từng chuyền và cách tô màu các dòng dưới 90%.",
+q:[["Cột B tồn đầu, C nhập, D xuất. Công thức tồn cuối ở E2 là?",["=B2+C2-D2","=B2-C2+D2","=SUM(B2:D2)"],0,"Tồn cuối = tồn đầu + nhập − xuất."],
+["Muốn tự hiểu công thức để lần sau tự làm, nên yêu cầu gì?",["Giải thích từng bước","Chỉ đưa đáp án","Viết bằng tiếng Anh"],0,"Hiểu cách làm giúp bạn tự xử lý các bảng tương tự."],
+["Công thức báo lỗi, cách nhanh nhất là?",["Xóa hết làm lại","Dán công thức hoặc chụp màn hình lỗi gửi Claude","Bỏ qua"],1,"Claude chỉ ra nguyên nhân và cách sửa cụ thể."]]},
+
+{t:"Báo cáo, biên bản họp, thông báo",en:"Reports & minutes",kr:"보고서·회의록",m:7,
+g:"Biến ghi chú lộn xộn thành biên bản, báo cáo, thông báo gọn gàng trong vài phút.",
+s:["Ghi chú nhanh trong cuộc họp, không cần đẹp.","Dán ghi chú vào Claude, nói rõ mẫu cần: biên bản, báo cáo tuần hay thông báo.","Yêu cầu tách rõ: <b>quyết định – việc cần làm – người phụ trách – hạn</b>.","Bổ sung chỗ còn thiếu (tên, ngày) rồi gửi cấp trên duyệt."],
+p:"Dưới đây là ghi chú cuộc họp sản xuất sáng nay. Hãy soạn biên bản gồm: thành phần tham dự, nội dung chính, các quyết định, và bảng việc cần làm (Việc – Người phụ trách – Hạn).\n[dán ghi chú vào đây]",
+tip:"Báo cáo gửi Ban Giám đốc: thêm câu “Mở đầu bằng kết luận, có số liệu, tối đa 1 trang”.",
+pr:"Viết thông báo dán bảng tin về lịch kiểm tra PCCC định kỳ, dưới 120 chữ, dễ đọc cho công nhân.",
+q:[["Biên bản họp tốt cần có phần nào?",["Việc cần làm – người phụ trách – hạn","Thời tiết hôm họp","Thực đơn bữa trưa"],0,"Đây là phần giúp mọi người biết ai làm gì, khi nào xong."],
+["Báo cáo gửi Ban Giám đốc nên bắt đầu bằng gì?",["Kết luận và số liệu chính","Lời chào dài","Lịch sử công ty"],0,"Lãnh đạo cần thấy kết luận trước, chi tiết sau."],
+["Ghi chú họp có cần viết đẹp trước khi đưa Claude không?",["Có, phải thật chuẩn","Không, ghi nhanh là được, Claude sẽ sắp xếp lại"],1,"Claude giỏi sắp xếp ý từ ghi chú thô."]]},
+
+{t:"Hỏi tiếp và chỉnh sửa",en:"Refine the answer",kr:"수정 요청하기",m:5,
+g:"Sửa kết quả trong vài câu, không phải bắt đầu lại từ đầu.",
+s:["Giữ nguyên cuộc trò chuyện, nói tiếp phần cần sửa.","Nói cụ thể: “ngắn còn một nửa”, “trang trọng hơn”, “chuyển thành bảng”, “giữ nguyên đoạn 1”.","Bổ sung thông tin còn thiếu thay vì để Claude đoán.","Việc khó: yêu cầu Claude <b>hỏi lại mình</b> trước khi làm.","Đã ổn thì xin bản hoàn chỉnh cuối cùng để sao chép."],
+p:"Tôi cần soạn quy định sử dụng điện thoại trong xưởng. Trước khi viết, hãy hỏi tôi tối đa 3 câu để hiểu rõ yêu cầu.",
+tip:"Câu sửa hay dùng: “Ngắn hơn” · “Dễ hiểu cho công nhân” · “Thêm bản tiếng Hàn” · “Làm thành bảng”.",
+pr:"Nhờ Claude viết một thông báo, rồi sửa 3 lần: ngắn hơn → thân thiện hơn → thêm bản tiếng Hàn.",
+q:[["Kết quả hơi dài, nên nói gì?",["“Viết lại”","“Rút gọn còn khoảng một nửa, giữ ý chính”","Mở chat mới gõ lại từ đầu"],1,"Yêu cầu cụ thể cho kết quả đúng ngay."],
+["Khi yêu cầu còn mơ hồ, mẹo hay là gì?",["Bảo Claude hỏi lại mình vài câu trước khi làm","Để Claude tự đoán","Không hỏi nữa"],0,"Claude hỏi đúng chỗ còn thiếu, bạn chỉ cần trả lời."],
+["Sửa nhiều lần trong cùng một chat có được không?",["Được, Claude nhớ nội dung trong cuộc trò chuyện","Không, mỗi lần phải mở chat mới"],0,"Trong cùng một chat, Claude nhớ những gì đã trao đổi."]]},
+
+{t:"Kiểm tra lại trước khi dùng",en:"Check the result",kr:"결과 확인하기",m:6,
+g:"Biết Claude có thể sai ở đâu và kiểm tra nhanh trước khi dùng kết quả.",
+s:["<b>Số liệu</b>: so với file gốc, tính lại vài con số.","<b>Tên người, mã hàng, ngày tháng</b>: kiểm tra từng mục.","<b>Luật, thuế, BHXH, hải quan</b>: hỏi số hiệu văn bản và ngày hiệu lực, tra lại trên nguồn chính thức hoặc hỏi phòng phụ trách.","Hỏi Claude: “Điểm nào bạn chưa chắc chắn?”","Người gửi chịu trách nhiệm cuối cùng về nội dung."],
+p:"Hãy liệt kê những điểm trong câu trả lời trên mà bạn chưa chắc chắn và tôi cần kiểm tra lại, kèm cách kiểm tra từng điểm.",
+tip:"Claude có thể trả lời rất tự tin nhưng vẫn sai. Tự tin không có nghĩa là đúng.",
+pr:"Hỏi Claude một quy định lao động, yêu cầu nêu số hiệu văn bản, điều khoản và ngày hiệu lực; đối chiếu với phòng Nhân sự.",
+q:[["Claude trả lời rất chắc chắn về một quy định thuế. Nên làm gì?",["Áp dụng ngay","Hỏi số hiệu văn bản, ngày hiệu lực và kiểm tra lại","Bỏ qua quy định"],1,"Quy định có thể đã thay đổi; luôn đối chiếu nguồn chính thức."],
+["Ai chịu trách nhiệm cuối cùng về văn bản gửi đi?",["Claude","Người gửi","Không ai"],1,"Claude là công cụ hỗ trợ, người gửi chịu trách nhiệm."],
+["Câu nào giúp phát hiện chỗ có thể sai?",["“Điểm nào bạn chưa chắc chắn?”","“Bạn giỏi quá”","“Viết dài hơn”"],0,"Claude sẽ tự chỉ ra phần cần kiểm tra."]]},
+
+{t:"Bảo mật thông tin",en:"Data safety",kr:"정보 보안",m:6,
+g:"Biết thông tin nào được đưa vào Claude, thông tin nào phải che hoặc tuyệt đối không đưa.",
+s:["<b>Xanh</b> — dùng thoải mái: văn bản chung, thông báo, dịch thư thông thường, công thức Excel, ý tưởng.","<b>Vàng</b> — che bớt hoặc hỏi trưởng bộ phận trước: số liệu sản xuất, giá vật tư, file nhân sự, thông tin khách hàng.","<b>Đỏ</b> — không đưa vào: mật khẩu, số CCCD/hộ chiếu, số tài khoản ngân hàng, bảng lương từng người, hợp đồng và báo giá mật.","Chỉ dùng tài khoản công ty cấp cho việc của công ty.","Không chắc thì hỏi trước, đừng gửi rồi mới hỏi."],
+note:"Quy tắc mẫu — Ban Giám đốc điều chỉnh theo quy định bảo mật của công ty.",
+p:"Tôi dán danh sách nhân viên đã thay họ tên bằng mã NV001, NV002… Hãy tính số ngày phép còn lại của từng mã, trình bày dạng bảng.",
+tip:"Thay tên thật bằng mã, xóa số điện thoại, số CCCD trước khi dán — kết quả vẫn dùng được.",
+pr:"Lấy một file bạn hay dùng, xếp từng cột vào nhóm Xanh – Vàng – Đỏ.",
+q:[["Thông tin nào thuộc nhóm Đỏ?",["Mẫu thông báo nghỉ lễ","Số tài khoản ngân hàng và mật khẩu","Công thức Excel"],1,"Thông tin nhóm Đỏ tuyệt đối không đưa vào."],
+["Muốn Claude xử lý danh sách nhân viên, cách nào an toàn hơn?",["Dán nguyên số CCCD, số điện thoại","Thay tên bằng mã, xóa thông tin cá nhân không cần thiết"],1,"Che thông tin cá nhân mà kết quả vẫn dùng được."],
+["Không chắc thông tin có được đưa vào hay không?",["Cứ gửi","Hỏi trưởng bộ phận trước"],1,"Hỏi trước an toàn hơn sửa sai sau."]]},
+
+{t:"Ứng dụng theo từng phòng ban",en:"By department",kr:"부서별 활용",m:8,
+g:"Tìm 3 việc lặp lại của phòng mình mà Claude giúp làm nhanh hơn.",
+s:["<b>Hành chính – Nhân sự</b>: thông báo, nội quy, mô tả công việc, câu hỏi phỏng vấn, kế hoạch đào tạo.","<b>Kế toán</b>: giải thích công thức, đối chiếu bảng, email nhắc công nợ, tóm tắt chi phí theo tháng.","<b>Xuất nhập khẩu</b>: email nhà cung cấp/khách hàng tiếng Anh – Hàn, kiểm tra bộ chứng từ thiếu gì, bảng theo dõi lô hàng.","<b>Thu mua – Kho</b>: so sánh báo giá, bảng tồn kho, tính lượng cần đặt, email đặt hàng.","<b>Sản xuất – QC</b>: báo cáo sản lượng ngày, tổng hợp lỗi, hướng dẫn công việc ngắn cho công nhân, dịch cho chuyên gia.","<b>Phòng mẫu</b>: tóm tắt yêu cầu mẫu của khách, bảng thông số, ghi chú sửa mẫu song ngữ Việt – Hàn."],
+p:"Bạn là trợ lý QC. Đây là số liệu lỗi tuần này. Hãy tổng hợp 3 lỗi nhiều nhất, tỷ lệ % mỗi lỗi, nguyên nhân có thể và đề xuất cách khắc phục, trình bày dạng bảng.\n[dán số liệu vào đây]",
+tip:"Mỗi phòng nên lưu 10 câu hỏi mẫu hay dùng nhất vào một file chung để cả phòng dùng lại.",
+pr:"Viết ra 3 việc lặp lại hằng tuần của bạn và nhờ Claude gợi ý cách làm nhanh hơn cho từng việc.",
+q:[["Phòng Xuất nhập khẩu có thể nhờ Claude việc nào?",["Kiểm tra bộ chứng từ còn thiếu gì","Ký tờ khai hải quan thay mình"],0,"Claude kiểm tra và soạn; ký và chịu trách nhiệm là con người."],
+["Cách giúp cả phòng dùng Claude hiệu quả hơn?",["Lưu bộ câu hỏi mẫu dùng chung","Mỗi người tự mày mò, không chia sẻ"],0,"Câu hỏi hay được dùng lại giúp tiết kiệm thời gian cho mọi người."],
+["Phòng mẫu gửi ghi chú sửa mẫu cho chuyên gia Hàn, nên yêu cầu gì?",["Song ngữ Việt – Hàn, giữ mã mẫu và thông số","Chỉ tiếng Việt"],0,"Song ngữ giúp hai bên hiểu giống nhau, tránh làm sai mẫu."]]}
+];
+const N=L.length, KEY="hocclaude-v1", PASS=0.8;
+const ALLQ=L.flatMap((l,i)=>l.q.map(x=>({x,i})));
+let S;try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){S={}}
+S.done=S.done||{};S.score=S.score||{};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const V=document.getElementById("view");
+const doneN=()=>Object.keys(S.done).length;
+const next=()=>{for(let i=0;i<N;i++)if(!S.done[i])return i;return -1};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const today=()=>{const d=new Date();return d.getDate()+"/"+(d.getMonth()+1)+"/"+d.getFullYear()};
+
+function head(){
+  const d=doneN();
+  document.getElementById("pct").textContent=d+"/"+N+" bài";
+  document.getElementById("barI").style.width=(d/N*100)+"%";
+}
+
+function quiz(el,qs,done){
+  let ans=0,ok=0;
+  el.innerHTML=qs.map((x,i)=>`<div class="q" data-i="${i}"><p class="qt">${i+1}. ${x[0]}</p>${x[1].map((o,j)=>`<button class="op" data-j="${j}">${o}</button>`).join("")}<p class="why" hidden></p></div>`).join("")+`<p class="res"></p>`;
+  el.onclick=e=>{
+    const b=e.target.closest(".op");if(!b)return;
+    const qd=b.closest(".q");if(qd.dataset.a)return;
+    const x=qs[+qd.dataset.i],j=+b.dataset.j,r=j===x[2];
+    qd.dataset.a=1;ans++;if(r)ok++;
+    qd.querySelectorAll(".op").forEach((o,k)=>{o.disabled=true;if(k===x[2])o.classList.add("ok");else if(k===j)o.classList.add("no")});
+    const w=qd.querySelector(".why");w.hidden=false;w.textContent=(r?"Đúng rồi. ":"Chưa đúng. ")+x[3];
+    if(ans===qs.length)done(ok,qs.length,el.querySelector(".res"));
+  };
+}
+
+function vToday(){
+  const i=next();
+  const path=`<div class="path" aria-hidden="true">${L.map((_,k)=>`<b class="${S.done[k]?"d":k===i?"c":""}"></b>`).join("")}</div>`;
+  let hero;
+  if(i<0){
+    hero=`<section class="hero"><div class="n">✓</div><div class="k">Hoàn thành 11/11 bài</div><h1>Sẵn sàng thi cuối khóa</h1><p>15 câu ngẫu nhiên từ tất cả các bài. Đạt từ 80% trở lên để nhận chứng nhận hoàn thành.</p><div class="meta"><a class="btn" href="#final" style="text-decoration:none;display:inline-flex;align-items:center">Làm bài kiểm tra</a></div></section>`;
+  }else{
+    const l=L[i];
+    hero=`<section class="hero"><div class="n">${i+1}</div><div class="k">Bài hôm nay · Bài ${i+1}/${N}</div><h1>${l.t}</h1><p>${l.g}</p><div class="meta"><a class="btn" href="#l${i+1}" style="text-decoration:none;display:inline-flex;align-items:center">Bắt đầu học</a><span class="chip">${l.m} phút</span><span class="chip">${l.q.length} câu hỏi</span></div></section>`;
+  }
+  V.innerHTML=hero+path+`<section class="sec"><h2>Ba điều cần nhớ</h2><div class="tips">
+<div class="tip"><h3>Hỏi rõ</h3><p>Vai – Việc – Bối cảnh – Định dạng. Kể càng rõ, Claude làm càng đúng.</p></div>
+<div class="tip"><h3>Kiểm tra lại</h3><p>Số liệu, tên, mã hàng, quy định pháp luật: luôn đối chiếu trước khi dùng.</p></div>
+<div class="tip"><h3>Giữ bí mật</h3><p>Không đưa mật khẩu, CCCD, tài khoản ngân hàng, bảng lương cá nhân.</p></div>
+</div></section>`;
+}
+
+function vList(){
+  V.innerHTML=`<section class="sec"><h2>Danh sách bài học</h2>${L.map((l,i)=>`<a class="row" href="#l${i+1}" style="text-decoration:none;color:inherit"><span class="no">${i+1}</span><span class="tt"><b>${l.t}</b><span>${l.en} · ${l.kr} · ${l.m} phút</span></span><span class="st ${S.done[i]?"ok":""}">${S.done[i]?"Xong "+S.score[i]:"Chưa học"}</span></a>`).join("")}</section>`;
+}
+
+function vLesson(i){
+  const l=L[i];
+  const read=[l.t,l.g,...l.s.map(x=>x.replace(/<[^>]+>/g,"")),"Mẹo: "+l.tip].join(". ");
+  V.innerHTML=`<article class="lh">
+<a class="back" href="#list">← Danh sách bài</a>
+<div class="k">Bài ${i+1}/${N} · ${l.m} phút</div>
+<h1>${l.t}</h1><div class="alt">${l.en} · ${l.kr}</div>
+<div class="audio"><button id="aPlay">▶ Nghe bài</button><button id="aPause">⏸ Tạm dừng</button><button id="aStop">■ Dừng</button></div>
+<div class="goal"><b>Mục tiêu:</b> ${l.g}</div>
+<section class="sec"><h2>Các bước</h2><ol class="steps">${l.s.map(x=>`<li>${x}</li>`).join("")}</ol>${l.note?`<p class="note">${l.note}</p>`:""}</section>
+<section class="sec"><h2>Câu hỏi mẫu</h2>${l.bad?`<div class="cmp" style="margin-bottom:10px"><div class="bad"><span>Chưa tốt</span><p style="margin:6px 0 0">${l.bad}</p></div><div class="good"><span>Tốt — đủ 4 phần</span><p style="margin:6px 0 0">Xem câu bên dưới</p></div></div>`:""}
+<div class="pr" id="pr">${l.p}</div><button class="btn cp" id="cp">Sao chép câu hỏi</button></section>
+<section class="sec"><h2>Mẹo</h2><div class="hint">${l.tip}</div></section>
+<section class="sec"><h2>Thực hành</h2><p style="margin:0">${l.pr}</p></section>
+<section class="sec"><h2>Kiểm tra nhanh</h2><div id="qz"></div></section>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">${i>0?`<a class="btn ghost" href="#l${i}" style="text-decoration:none;display:inline-flex;align-items:center">← Bài ${i}</a>`:""}${i<N-1?`<a class="btn ghost" href="#l${i+2}" style="text-decoration:none;display:inline-flex;align-items:center">Bài ${i+2} →</a>`:`<a class="btn ghost" href="#final" style="text-decoration:none;display:inline-flex;align-items:center">Bài kiểm tra cuối →</a>`}</div>
+</article>`;
+  quiz(document.getElementById("qz"),l.q,(ok,t,res)=>{
+    S.done[i]=1;S.score[i]=ok+"/"+t;save();head();
+    res.textContent=`Bạn đúng ${ok}/${t} câu. Đã đánh dấu hoàn thành bài ${i+1}.`;
+  });
+  document.getElementById("cp").onclick=e=>{
+    const b=e.currentTarget;
+    const ok=()=>{b.textContent="Đã sao chép ✓";setTimeout(()=>b.textContent="Sao chép câu hỏi",1800)};
+    try{navigator.clipboard.writeText(l.p).then(ok,()=>sel())}catch(err){sel()}
+    function sel(){const r=document.createRange();r.selectNodeContents(document.getElementById("pr"));const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent="Đã chọn sẵn — nhấn giữ để sao chép"}
+  };
+  const ss=window.speechSynthesis;
+  document.getElementById("aPlay").onclick=()=>{
+    if(!ss){document.getElementById("aPlay").textContent="Trình duyệt không hỗ trợ đọc";return}
+    ss.cancel();const u=new SpeechSynthesisUtterance(read);u.lang="vi-VN";u.rate=0.95;
+    const v=ss.getVoices().find(x=>x.lang&&x.lang.toLowerCase().startsWith("vi"));if(v)u.voice=v;ss.speak(u);
+  };
+  document.getElementById("aPause").onclick=e=>{if(!ss)return;if(ss.paused){ss.resume();e.currentTarget.textContent="⏸ Tạm dừng"}else{ss.pause();e.currentTarget.textContent="▶ Tiếp tục"}};
+  document.getElementById("aStop").onclick=()=>{if(ss)ss.cancel()};
+}
+
+function vReview(){
+  const pool=ALLQ.filter(o=>S.done[o.i]);
+  const src=pool.length?pool:ALLQ;
+  const qs=shuffle(src).slice(0,5);
+  V.innerHTML=`<section class="sec"><h2>Ôn tập 5 câu</h2><p class="note">${pool.length?"Câu hỏi lấy từ các bài bạn đã học.":"Bạn chưa học bài nào — câu hỏi lấy ngẫu nhiên từ cả khóa."}</p><div id="qz"></div><button class="btn" id="again" style="margin-top:8px">Ôn 5 câu khác</button></section>`;
+  quiz(document.getElementById("qz"),qs.map(o=>o.x),(ok,t,res)=>{res.textContent=`Kết quả: ${ok}/${t} câu đúng.`});
+  document.getElementById("again").onclick=vReview;
+}
+
+function vFinal(){
+  const qs=shuffle(ALLQ).slice(0,15).map(o=>o.x);
+  V.innerHTML=`<section class="sec"><a class="back" href="#me">← Tiến độ</a><h2>Bài kiểm tra cuối khóa</h2><p class="note">15 câu ngẫu nhiên. Đạt từ 12/15 câu (80%) để nhận chứng nhận.</p><div id="qz"></div><div id="out"></div></section>`;
+  quiz(document.getElementById("qz"),qs,(ok,t,res)=>{
+    const pass=ok/t>=PASS;
+    if(!S.final||ok>S.final.ok){S.final={ok,t,pass,date:today()};save()}
+    res.textContent=pass?`Đạt: ${ok}/${t} câu.`:`Chưa đạt: ${ok}/${t} câu. Ôn lại và thử lần nữa nhé.`;
+    document.getElementById("out").innerHTML=pass?cert():`<button class="btn" id="retry">Làm lại bài kiểm tra</button>`;
+    const r=document.getElementById("retry");if(r)r.onclick=vFinal;
+  });
+}
+
+function cert(){
+  const f=S.final;
+  return `<div class="cert"><div>Chứng nhận hoàn thành</div><h2>${S.name?esc(S.name):"Học viên"}</h2><p>${S.dept?esc(S.dept)+" · ":""}Khóa “Học Claude” — 11 bài</p><p><b>Điểm: ${f.ok}/${f.t}</b> · Ngày ${esc(f.date)}</p><p style="font-size:13px;margin-top:10px">Chụp màn hình này gửi người phụ trách đào tạo.</p></div>`;
+}
+
+function vMe(){
+  const d=doneN(),sc=Object.values(S.score).reduce((a,s)=>{const[x,y]=s.split("/").map(Number);return[a[0]+x,a[1]+y]},[0,0]);
+  const depts=["Hành chính – Nhân sự","Kế toán","Xuất nhập khẩu","Thu mua – Kho","Sản xuất","QC","Phòng mẫu","Khác"];
+  V.innerHTML=`<section class="sec"><h2>Tiến độ của bạn</h2>
+<div class="stats"><div><b>${d}/${N}</b><span>Bài đã học</span></div><div><b>${sc[1]?Math.round(sc[0]/sc[1]*100):0}%</b><span>Trả lời đúng</span></div><div><b>${S.final?S.final.ok+"/"+S.final.t:"—"}</b><span>Thi cuối khóa</span></div></div>
+<label for="nm">Họ tên (để in trên chứng nhận)</label><input id="nm" value="${esc(S.name||"")}" autocomplete="name">
+<label for="dp">Phòng ban</label><select id="dp"><option value="">— Chọn phòng ban —</option>${depts.map(x=>`<option ${S.dept===x?"selected":""}>${x}</option>`).join("")}</select>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px"><a class="btn" href="#final" style="text-decoration:none;display:inline-flex;align-items:center">${d<N?"Thi thử cuối khóa":"Làm bài kiểm tra cuối"}</a><button class="btn ghost" id="rs">Học lại từ đầu</button></div>
+<div id="cf"></div>
+${S.final&&S.final.pass?cert():""}
+<p class="note" style="margin-top:18px">Tiến độ được lưu trên chính điện thoại/máy tính này. Đổi máy hoặc xóa dữ liệu trình duyệt sẽ bắt đầu lại.</p></section>`;
+  document.getElementById("nm").oninput=e=>{S.name=e.target.value.trim();save()};
+  document.getElementById("dp").onchange=e=>{S.dept=e.target.value;save()};
+  document.getElementById("rs").onclick=()=>{
+    document.getElementById("cf").innerHTML=`<div class="confirm"><p style="margin:0 0 10px">Xóa toàn bộ tiến độ và điểm? Họ tên vẫn được giữ.</p><button class="btn" id="y" style="background:var(--red);color:#fff">Xóa tiến độ</button> <button class="btn ghost" id="n">Hủy</button></div>`;
+    document.getElementById("y").onclick=()=>{S.done={};S.score={};S.final=null;save();head();vMe()};
+    document.getElementById("n").onclick=()=>{document.getElementById("cf").innerHTML=""};
+  };
+}
+
+function route(){
+  if(window.speechSynthesis)speechSynthesis.cancel();
+  const h=location.hash.slice(1)||"today";
+  const m=/^l(\d+)$/.exec(h);
+  const tab=m?"list":h==="final"?"me":h;
+  document.querySelectorAll("nav a").forEach(a=>a.classList.toggle("on",a.dataset.v===tab));
+  if(m&&+m[1]>=1&&+m[1]<=N)vLesson(+m[1]-1);
+  else if(h==="list")vList();
+  else if(h==="review")vReview();
+  else if(h==="me")vMe();
+  else if(h==="final")vFinal();
+  else vToday();
+  head();window.scrollTo(0,0);
+}
+window.addEventListener("hashchange",route);
+route();
+}
+</script>
+</body>
+</html>
